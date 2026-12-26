@@ -394,6 +394,7 @@ export class GameLoop {
   }
 
   setTool(tool: Tool) {
+    if (this.tool !== tool && (this.preview || this.dragId)) this.onPointerCancel()
     this.tool = tool
   }
 
